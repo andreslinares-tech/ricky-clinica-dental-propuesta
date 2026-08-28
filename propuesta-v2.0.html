@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Propuesta v2.0 · Clínica Dental Licea · ALCONSULTING</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #14141c;
+    --surface-2: #1a1a24;
+    --border: rgba(255,255,255,0.06);
+    --border-strong: rgba(255,255,255,0.10);
+    --violet: #7c3aed;
+    --violet-300: rgb(196, 181, 253);
+    --violet-400: rgb(167, 139, 250);
+    --cyan-300: rgb(165, 243, 252);
+    --emerald-300: rgb(167, 243, 208);
+    --amber-300: rgb(252, 211, 77);
+  }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: #f5f5fa; -webkit-font-smoothing: antialiased; }
+  .display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+  .font-mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+  .serif-italic { font-family: 'Source Serif 4', Georgia, serif; font-style: italic; }
+  html { scroll-behavior: smooth; }
+
+  /* Grain dot pattern */
+  .grain { position: fixed; inset: 0; pointer-events: none; opacity: 0.025; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 4px 4px; z-index: 1; }
+
+  /* Hero gradient text */
+  .gradient-text { background: linear-gradient(135deg, #7c3aed 0%, #22d3ee 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .gradient-violet { background: linear-gradient(135deg, #c4b5fd 0%, #7c3aed 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  /* Glow shadows */
+  .glow-violet { box-shadow: 0 0 60px -15px rgba(124, 58, 237, 0.5); }
+  .glow-cyan { box-shadow: 0 0 40px -15px rgba(34, 211, 238, 0.4); }
+  .glow-emerald { box-shadow: 0 0 30px -15px rgba(16, 185, 129, 0.4); }
+
+  .toc-link { transition: color 0.15s, border-color 0.15s; }
+  .toc-link:hover { color: rgb(255 255 255); border-left-color: rgb(139 92 246); }
+
+  /* Diagram cards */
+  .diagram-card { background: rgba(20, 20, 28, 0.6); border: 1px solid var(--border); border-radius: 24px; padding: 28px; backdrop-filter: blur(8px); }
+  @media (min-width: 768px) { .diagram-card { padding: 32px; } }
+
+  /* Pills */
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; }
+  .pill-violet  { background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.35); color: rgb(196, 181, 253); }
+  .pill-amber   { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.35); color: rgb(252, 211, 77); }
+  .pill-cyan    { background: rgba(6, 182, 212, 0.15);  border: 1px solid rgba(6, 182, 212, 0.35);  color: rgb(165, 243, 252); }
+  .pill-emerald { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: rgb(167, 243, 208); }
+  .pill-rose    { background: rgba(244, 63, 94, 0.15);  border: 1px solid rgba(244, 63, 94, 0.35);  color: rgb(253, 164, 175); }
+  .pill-blue    { background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.35); color: rgb(147, 197, 253); }
+  .pill-zinc    { background: rgba(113, 113, 122, 0.15); border: 1px solid rgba(113, 113, 122, 0.35); color: rgb(212, 212, 216); }
+
+  /* Expandable session cards */
+  details.wf-card {
+    background: rgba(20, 20, 28, 0.5);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    margin-bottom: 14px; overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  details.wf-card[open] { border-color: rgba(139, 92, 246, 0.4); box-shadow: 0 0 40px -15px rgba(124, 58, 237, 0.25); }
+  details.wf-card > summary {
+    padding: 18px 22px; cursor: pointer; list-style: none;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  details.wf-card > summary::-webkit-details-marker { display: none; }
+  details.wf-card > summary::after {
+    content: '＋'; font-family: 'Geist Mono', monospace;
+    color: rgb(167, 139, 250); font-size: 18px; flex-shrink: 0;
+  }
+  details.wf-card[open] > summary::after { content: '−'; }
+  details.wf-card > .wf-body {
+    padding: 0 22px 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    padding-top: 18px;
+  }
+
+  /* Step tables */
+  .step-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .step-table th {
+    text-align: left; font-family: 'Geist Mono', monospace;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.6); padding: 10px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-weight: 500;
+  }
+  .step-table td {
+    padding: 12px 14px; vertical-align: top;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.92); line-height: 1.6;
+  }
+  .step-table td:first-child { font-weight: 500; width: 230px; font-family: 'Inter', sans-serif; color: #fff; }
+  .step-table tr:last-child td { border-bottom: none; }
+
+  /* Phase cards (horizontal scroll) */
+  .phase-card {
+    flex-shrink: 0; width: 220px; border-radius: 14px;
+    background: linear-gradient(135deg, #14141c 0%, #0c0c14 100%);
+    border: 1px solid var(--border-strong);
+    padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .phase-card:hover { transform: translateY(-3px); border-color: rgba(139, 92, 246, 0.4); box-shadow: 0 0 30px -15px rgba(124, 58, 237, 0.3); }
+
+  /* Stage cards (deliverables) */
+  .stage-card {
+    flex-shrink: 0; width: 240px; border-radius: 14px;
+    background: linear-gradient(135deg, #14141c 0%, #0c0c14 100%);
+    border: 1px solid var(--border-strong);
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .stage-card:hover { transform: translateY(-3px); border-color: rgba(139, 92, 246, 0.4); }
+  .stage-card .accent { height: 4px; }
+  .stage-card .body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .stage-card .desc {
+    font-size: 11px; color: rgba(255, 255, 255, 0.85); line-height: 1.55;
+    margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  /* Pillar cards (with icons) */
+  .pillar { transition: all 0.25s ease; background: rgba(20, 20, 28, 0.6); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+  .pillar:hover { transform: translateY(-4px); border-color: rgba(139, 92, 246, 0.4); box-shadow: 0 0 40px -15px rgba(124, 58, 237, 0.3); }
+  .pillar-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+
+  /* Pricing rows */
+  .pricing-row { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+  .pricing-row:last-child { border-bottom: 0; }
+
+  /* Risk cards */
+  .risk-card { background: rgba(20, 20, 28, 0.5); border: 1px solid var(--border-strong); border-left: 3px solid rgba(245, 158, 11, 0.6); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+
+  /* Step nums for próximos pasos */
+  .step-num { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-weight: 600; font-size: 14px; background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.4); color: rgb(196, 181, 253); flex-shrink: 0; }
+
+  /* Pull quote */
+  blockquote.pull-quote {
+    border-left: 3px solid rgba(139, 92, 246, 0.6);
+    padding: 6px 0 6px 18px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.65;
+    font-size: 1rem;
+  }
+  @media (min-width: 768px) { blockquote.pull-quote { font-size: 1.05rem; } }
+
+  /* Sticky CTA mobile */
+  @media (max-width: 768px) { main { padding-bottom: 6rem; } }
+</style>
+</head>
+<body class="antialiased min-h-screen relative">
+
+<div class="grain"></div>
+<div class="fixed inset-0 pointer-events-none z-0" style="background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(139, 92, 246, 0.12), transparent 60%);"></div>
+
+<div class="relative max-w-[1400px] mx-auto flex z-10">
+
+  <!-- TOC SIDEBAR (desktop) -->
+  <aside class="hidden lg:block w-60 shrink-0 sticky top-0 h-screen pt-20 px-6 overflow-y-auto bg-[#0c0c12]/80 backdrop-blur-md border-r border-white/[0.06]">
+    <div class="flex items-center gap-2 mb-5">
+      <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center font-display font-bold text-bg text-xs text-black">AL</div>
+      <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-white">Propuesta v2.0</p>
+    </div>
+    <nav class="space-y-0.5">
+      <a href="#cliente" class="toc-link block py-2 px-3 text-sm text-white/80 border-l border-transparent">01 · Cliente</a>
+      <a href="#filosofia" class="toc-link block py-2 px-3 text-sm text-white/80 border-l border-transparent">02 · Filosofía</a>
+      <a href="#diagnostico" class="toc-link block py-2 px-3 text-sm text-white/80 border-l border-transparent">03 · Diagnóstico</a>
+      <a href="#mes1" class="toc-link block py-2 px-3 text-sm text-white/80 border-l border-transparent">04 · Plan de setup</a>
+      <a href="#sesiones" class="toc-link block py-2 px-3 text-sm text-white/80 border-l border-transparent">05 · Detalle por fase</a>
+      <a href="#deliverables" class="toc-link block py-2 px-3 text-sm text-white/80 border-l border-transparent">06 · Deliverables</a>
+      <a href="#horas" class="toc-link block py-2 px-3 text-sm text-white/80 border-l border-transparent">07 · Horas ahorradas</a>
+      <a href="#pricing" class="toc-link block py-2 px-3 text-sm text-white/80 border-l border-transparent">08 · Inversión</a>
+      <a href="#riesgos" class="toc-link block py-2 px-3 text-sm text-white/80 border-l border-transparent">09 · Riesgos</a>
+      <a href="#next" class="toc-link block py-2 px-3 text-sm text-white/80 border-l border-transparent">10 · Próximos pasos</a>
+    </nav>
+
+    <div class="mt-10 pt-6 border-t border-white/[0.06]">
+      <p class="font-mono text-[10px] uppercase tracking-wider text-white/60 mb-2">Cliente</p>
+      <p class="text-sm text-white">Clínica Dental Licea</p>
+      <p class="text-xs text-white/60">Ricardo (p) · Ricky · mamá en operación</p>
+    </div>
+    <div class="mt-4">
+      <p class="font-mono text-[10px] uppercase tracking-wider text-white/60 mb-2">Stack</p>
+      <p class="text-sm text-white">GHL / Sharp</p>
+      <p class="text-xs text-white/60">Conversation AI V2 · WhatsApp · Meta Forms</p>
+    </div>
+    <div class="mt-4">
+      <p class="font-mono text-[10px] uppercase tracking-wider text-white/60 mb-2">Equipo</p>
+      <p class="text-sm text-white">Andrés Linares</p>
+      <p class="text-xs text-white/60">ALCONSULTING · publicidad con Javi</p>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 px-5 md:px-10 py-10 md:py-20 max-w-[1100px]">
+
+    <!-- HEADER STICKY (mobile) -->
+    <div class="lg:hidden sticky top-0 z-50 -mx-5 mb-8 bg-bg/85 backdrop-blur-md border-b border-white/[0.06]">
+      <div class="px-5 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center shrink-0 font-display font-bold text-black text-xs">AL</div>
+          <div class="min-w-0">
+            <div class="text-[10px] text-white/50 uppercase tracking-wider font-mono">Propuesta v2.0</div>
+            <div class="display font-semibold text-sm truncate">Clínica Dental Licea</div>
+          </div>
+        </div>
+        <span class="shrink-0 pill pill-cyan">v2.0</span>
+      </div>
+    </div>
+
+    <!-- HEADER HERO -->
+    <header class="mb-16 md:mb-24">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs text-white/80 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-mono text-[11px]">Setup 3 semanas · listo antes de septiembre</span>
+      </div>
+      <h1 class="display text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.02]">
+        Que ningún lead<br />
+        <span class="gradient-text">se pierda en el medio</span>.<br />
+        Que la clínica <span class="gradient-text">se agende sola</span>.
+      </h1>
+      <p class="mt-7 text-lg md:text-xl text-white/85 max-w-2xl leading-relaxed">
+        Formularios de Meta sincronizados al CRM, un bot que responde y agenda 24/7, y avisos automáticos por WhatsApp para que tu mamá solo confirme citas — sin planillas, sin llamadas perdidas.
+      </p>
+      <blockquote class="pull-quote mt-7 max-w-3xl">
+        Le dije a mi madre: tienes que estar mirando día sí día también este documento y estar llamando a la gente. Nunca ocurrió. Es que estamos perdiendo dinero.
+        <span class="block not-italic font-sans text-xs text-white/55 mt-2">— Ricky · reunión 14-ago</span>
+      </blockquote>
+      <div class="flex flex-wrap gap-2 mt-7">
+        <span class="pill pill-violet">Bot 24/7 WhatsApp · IG · FB</span>
+        <span class="pill pill-cyan">Formularios Meta → CRM</span>
+        <span class="pill pill-emerald">Recordatorios automáticos de cita</span>
+        <span class="pill pill-violet">Aviso a tu mamá con un clic</span>
+        <span class="pill pill-cyan">Reporte para tu papá</span>
+        <span class="pill pill-amber">EUR 175 ×3 meses · luego EUR 90/mes</span>
+      </div>
+      <div class="flex flex-wrap gap-3 mt-8">
+        <a href="#mes1" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-medium transition glow-violet">
+          Ver el plan de setup
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#pricing" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.10] text-white font-medium transition">
+          Ver inversión
+        </a>
+      </div>
+    </header>
+
+    <!-- 01 · CLIENTE -->
+    <section id="cliente" class="mb-20 md:mb-24 scroll-mt-12">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-violet-300 mb-3">01 · Cliente</p>
+      <h2 class="display text-2xl md:text-4xl font-bold tracking-tight mb-3">Clínica Dental Licea</h2>
+      <p class="serif-italic text-white/85 mb-8 max-w-3xl">Clínica dental familiar en España. La opera la mamá de Ricky, decide el papá (Ricardo), y Ricky lleva el marketing con Javi. Las campañas ya traen leads — falta el sistema que los trabaje sin depender de nadie.</p>
+
+      <div class="diagram-card">
+        <table class="step-table">
+          <tbody>
+            <tr><td>Negocio</td><td>Clínica dental · varios odontólogos especialistas rotando durante la semana</td></tr>
+            <tr><td>Decisores</td><td><span class="pill pill-violet">Ricardo (papá)</span> <span class="pill pill-violet">Mamá — operación diaria</span> <span class="pill pill-violet">Ricky — marketing</span></td></tr>
+            <tr><td>Captación</td><td>Anuncios en Meta con formulario de cualificación por tratamiento (urgencia, motivo, precio) · gestionados por Ricky + Javi</td></tr>
+            <tr><td>Stack actual</td><td><span class="pill pill-amber">Leads en un archivo sin seguimiento</span> <span class="pill pill-zinc">confirmación manual por teléfono</span></td></tr>
+            <tr><td>Cuentas Sharp</td><td><span class="pill pill-emerald">Clínica — esta propuesta</span> <span class="pill pill-zinc">Exclusivas (sillones) — la maneja Ricky</span> <span class="pill pill-zinc">Ricky Coach — pausada a EUR 1/mes</span></td></tr>
+            <tr><td>Implementador</td><td><span class="pill pill-cyan">Andrés Linares</span> · ALCONSULTING · coordinación de pauta con Javi</td></tr>
+            <tr><td>Inicio propuesto</td><td>Tras la videollamada con Ricardo · sistema andando antes del contenido de septiembre</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 02 · FILOSOFÍA -->
+    <section id="filosofia" class="mb-20 md:mb-24 scroll-mt-12">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-violet-300 mb-3">02 · Filosofía</p>
+      <h2 class="display text-2xl md:text-4xl font-bold tracking-tight mb-3">Cómo trabajamos</h2>
+      <p class="serif-italic text-white/85 mb-8 max-w-3xl">Arrancamos simple y minimalista. Cuando funciona bien, se escala. Nada de setups gigantes que nadie del equipo entiende.</p>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="pillar">
+          <div class="pillar-icon mb-4" style="background: rgba(139, 92, 246, 0.15);">
+            <svg class="w-6 h-6 text-violet-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div class="flex items-center gap-2 mb-2"><span class="pill pill-violet">01</span><span class="font-mono text-[10px] uppercase tracking-wider text-white/50">Pilar</span></div>
+          <h3 class="display font-semibold text-base mb-2">Simple primero, escalar después</h3>
+          <p class="text-sm text-white/80 leading-relaxed">Un pipeline, un bot y las automatizaciones base. Validado esto, sumamos lo que haga falta — sin marear a nadie.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon mb-4" style="background: rgba(6, 182, 212, 0.15);">
+            <svg class="w-6 h-6 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4-4 7-9 7-1.5 0-3-.3-4-.8L3 20l1-4c-.5-1-1-2.5-1-4 0-4 4-7 9-7s9 3 9 7z"/></svg>
+          </div>
+          <div class="flex items-center gap-2 mb-2"><span class="pill pill-cyan">02</span><span class="font-mono text-[10px] uppercase tracking-wider text-white/50">Pilar</span></div>
+          <h3 class="display font-semibold text-base mb-2">Tu mamá no aprende un CRM</h3>
+          <p class="text-sm text-white/80 leading-relaxed">Ella recibe un WhatsApp con el nombre y el número del paciente: un clic y llama. El sistema se adapta a ella, no al revés.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon mb-4" style="background: rgba(16, 185, 129, 0.15);">
+            <svg class="w-6 h-6 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="flex items-center gap-2 mb-2"><span class="pill pill-emerald">03</span><span class="font-mono text-[10px] uppercase tracking-wider text-white/50">Pilar</span></div>
+          <h3 class="display font-semibold text-base mb-2">Soporte de confianza, no ticket</h3>
+          <p class="text-sm text-white/80 leading-relaxed">Grupo de WhatsApp directo con Andrés. Falla algo, se arregla. Hace falta una automatización nueva, se agrega sin cobrar aparte.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · DIAGNÓSTICO -->
+    <section id="diagnostico" class="mb-20 md:mb-24 scroll-mt-12">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-violet-300 mb-3">03 · Diagnóstico</p>
+      <h2 class="display text-2xl md:text-4xl font-bold tracking-tight mb-3">Lo que ya tienen vs. lo que falta</h2>
+      <p class="serif-italic text-white/85 mb-8 max-w-3xl">La captación funciona — están entrando cada vez más leads. El problema es lo que pasa después del formulario.</p>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="diagram-card" style="border-color: rgba(16, 185, 129, 0.25);">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="pill pill-emerald">✓ Tienen</span>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-white/60">Activos validados</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-white/90">
+            <li class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">›</span><span>Campañas de Meta corriendo con formularios de cualificación por tratamiento</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">›</span><span>Volumen creciente de leads — la conexión con la gente ya está</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">›</span><span>Ricky produce contenido y UGC · Javi gestiona la pauta</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">›</span><span>Cuenta Sharp de la clínica ya activa</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">›</span><span>Equipo de especialistas con días fijos por tratamiento</span></li>
+          </ul>
+        </div>
+
+        <div class="diagram-card" style="border-color: rgba(245, 158, 11, 0.25);">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="pill pill-amber">⚠ Falta</span>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-white/60">Lo que cubrimos</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-white/90">
+            <li class="flex gap-2"><span class="text-amber-400 shrink-0 mt-0.5">›</span><span>Los leads quedan en un archivo que nadie mira a diario</span></li>
+            <li class="flex gap-2"><span class="text-amber-400 shrink-0 mt-0.5">›</span><span>Nadie responde ni agenda — se pierden pacientes en el medio</span></li>
+            <li class="flex gap-2"><span class="text-amber-400 shrink-0 mt-0.5">›</span><span>La mamá no tiene espacio mental para llamar lead por lead</span></li>
+            <li class="flex gap-2"><span class="text-amber-400 shrink-0 mt-0.5">›</span><span>Sin recordatorios de cita — confirmación 100% manual</span></li>
+            <li class="flex gap-2"><span class="text-amber-400 shrink-0 mt-0.5">›</span><span>Ricardo no ve cómo viene la inversión sin entrar a ningún sistema</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · PLAN DE SETUP -->
+    <section id="mes1" class="mb-20 md:mb-24 scroll-mt-12">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-violet-300 mb-3">04 · Plan de setup</p>
+      <h2 class="display text-2xl md:text-4xl font-bold tracking-tight mb-3">5 fases, 3 semanas</h2>
+      <p class="serif-italic text-white/85 mb-8 max-w-3xl">El armado lo hago yo. A ustedes les pido un solo brief con las respuestas del negocio — precios, tratamientos, horarios de los doctores — y validaciones cortas por WhatsApp.</p>
+
+      <div class="diagram-card">
+        <div class="flex items-center justify-between mb-5">
+          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">Cronograma · 3 semanas</p>
+          <p class="font-mono text-[10px] text-white/40">scroll →</p>
+        </div>
+        <div class="overflow-x-auto pb-3 -mx-6 px-6 md:-mx-8 md:px-8">
+          <div class="flex gap-3 items-stretch min-w-max">
+
+            <div class="phase-card">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-violet-300">F1 · Sem 1</span>
+              <h3 class="display text-sm font-semibold text-white">Formularios → CRM</h3>
+              <span class="self-start pill pill-violet">Captación</span>
+              <p class="text-[11px] text-white/75 leading-relaxed mt-1">Formularios Meta sincronizados a Sharp · criterio calificado / no calificado.</p>
+            </div>
+            <div class="flex items-center text-white/30 px-1">▸</div>
+
+            <div class="phase-card">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-violet-300">F2 · Sem 1</span>
+              <h3 class="display text-sm font-semibold text-white">Pipeline + campos</h3>
+              <span class="self-start pill pill-violet">Estructura</span>
+              <p class="text-[11px] text-white/75 leading-relaxed mt-1">Pipeline comercial · custom fields · WhatsApp conectado.</p>
+            </div>
+            <div class="flex items-center text-white/30 px-1">▸</div>
+
+            <div class="phase-card">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-violet-300">F3 · Sem 2</span>
+              <h3 class="display text-sm font-semibold text-white">Bot de la clínica</h3>
+              <span class="self-start pill pill-violet">Bot</span>
+              <p class="text-[11px] text-white/75 leading-relaxed mt-1">Bot con preguntas frecuentes, precios, ubicación · propone horarios y agenda.</p>
+            </div>
+            <div class="flex items-center text-white/30 px-1">▸</div>
+
+            <div class="phase-card">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-violet-300">F4 · Sem 2-3</span>
+              <h3 class="display text-sm font-semibold text-white">Automatizaciones</h3>
+              <span class="self-start pill pill-violet">Workflows</span>
+              <p class="text-[11px] text-white/75 leading-relaxed mt-1">Recordatorios de cita · aviso a tu mamá · seguimiento de no calificados.</p>
+            </div>
+            <div class="flex items-center text-white/30 px-1">▸</div>
+
+            <div class="phase-card" style="border-color: rgba(16, 185, 129, 0.4); box-shadow: 0 0 20px -10px rgba(16, 185, 129, 0.3);">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-300">F5 · Sem 3</span>
+              <h3 class="display text-sm font-semibold text-white">Go live + reporte</h3>
+              <span class="self-start pill pill-emerald">Cierre</span>
+              <p class="text-[11px] text-white/75 leading-relaxed mt-1">Bot a producción · reporte simple para Ricardo · grupo de soporte.</p>
+            </div>
+
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 mt-6 pt-4 border-t border-white/[0.04]">
+          <div class="flex items-center gap-2 text-xs"><span class="w-3 h-1.5 rounded-sm bg-violet-400/80"></span><span class="text-white/70">Fases de armado (5)</span></div>
+          <div class="flex items-center gap-2 text-xs"><span class="w-3 h-1.5 rounded-sm bg-emerald-400/80"></span><span class="text-white/70">Cierre con sistema vivo</span></div>
+          <div class="flex items-center gap-2 text-xs"><span class="font-mono text-[10px] text-white/50">Soporte WhatsApp desde el día 1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · DETALLE POR FASE -->
+    <section id="sesiones" class="mb-20 md:mb-24 scroll-mt-12">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-violet-300 mb-3">05 · Detalle por fase</p>
+      <h2 class="display text-2xl md:text-4xl font-bold tracking-tight mb-3">Qué pasa adentro de cada fase</h2>
+      <p class="serif-italic text-white/85 mb-8 max-w-3xl">Tocá cada fase para abrir el detalle. Cada una cierra con algo concreto andando + lo único que necesito de ustedes para la siguiente.</p>
+
+      <details class="wf-card" open>
+        <summary>
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="pill pill-violet">F1</span>
+            <h3 class="display text-base md:text-lg font-semibold">Formularios Meta → CRM + cualificación</h3>
+            <span class="pill pill-zinc">Semana 1</span>
+            <span class="pill pill-cyan">con Javi</span>
+          </div>
+        </summary>
+        <div class="wf-body">
+          <p class="text-sm text-white/75 mb-4 serif-italic">Los formularios que ya corren dejan de caer en un archivo muerto: entran directo al CRM, clasificados.</p>
+          <table class="step-table">
+            <thead><tr><th>Bloque</th><th>Qué se arma</th><th>Detalle</th></tr></thead>
+            <tbody>
+              <tr><td>Sync Meta → Sharp</td><td><span class="pill pill-violet">Integración</span></td><td>Cada formulario completado crea el contacto con todas sus respuestas.</td></tr>
+              <tr><td>Criterio de cualificación</td><td><span class="pill pill-violet">Reglas</span></td><td>Con Ricky definimos qué respuestas hacen a un lead calificado (urgencia, tratamiento, precio).</td></tr>
+              <tr><td>Ruteo automático</td><td><span class="pill pill-violet">Workflow</span></td><td>Calificados van al bot · no calificados a etapa aparte para decidir si se trabajan.</td></tr>
+              <tr><td>Coordinación con Javi</td><td><span class="pill pill-cyan">Tracking</span></td><td>Definimos con Javi qué medir y trackear de la pauta desde el día 1.</td></tr>
+            </tbody>
+          </table>
+          <div class="grid md:grid-cols-2 gap-3 mt-4">
+            <div class="diagram-card" style="padding: 14px; border-color: rgba(6, 182, 212, 0.3);"><span class="pill pill-cyan mb-2">Deliverable</span><p class="text-sm text-white/90 mt-2">Todo lead nuevo entra al CRM clasificado, sin tocar nada a mano.</p></div>
+            <div class="diagram-card" style="padding: 14px;"><span class="pill pill-zinc mb-2">Necesito de ustedes</span><p class="text-sm text-white/80 mt-2">Ricky: acceso a los formularios + criterio de calificado por tratamiento.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="wf-card">
+        <summary>
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="pill pill-violet">F2</span>
+            <h3 class="display text-base md:text-lg font-semibold">Pipeline comercial + custom fields + WhatsApp</h3>
+            <span class="pill pill-zinc">Semana 1</span>
+          </div>
+        </summary>
+        <div class="wf-body">
+          <p class="text-sm text-white/75 mb-4 serif-italic">La estructura donde vive todo: etapas claras desde lead nuevo hasta cita confirmada.</p>
+          <table class="step-table">
+            <thead><tr><th>Bloque</th><th>Qué se arma</th><th>Detalle</th></tr></thead>
+            <tbody>
+              <tr><td>Pipeline de la clínica</td><td><span class="pill pill-violet">Estructura</span></td><td>Etapas: lead nuevo → calificado → en conversación con bot → cita propuesta → cita confirmada → atendido.</td></tr>
+              <tr><td>Custom fields</td><td><span class="pill pill-violet">Datos</span></td><td>Tratamiento, urgencia, doctor asignado, fecha de cita — lo que el bot captura queda guardado.</td></tr>
+              <tr><td>WhatsApp de la clínica</td><td><span class="pill pill-cyan">Canal</span></td><td>Conexión no oficial (EUR 34/mes flat, sin costo por mensaje) — mismo número, sin QR raro.</td></tr>
+            </tbody>
+          </table>
+          <div class="grid md:grid-cols-2 gap-3 mt-4">
+            <div class="diagram-card" style="padding: 14px; border-color: rgba(6, 182, 212, 0.3);"><span class="pill pill-cyan mb-2">Deliverable</span><p class="text-sm text-white/90 mt-2">Pipeline operativo con WhatsApp conectado.</p></div>
+            <div class="diagram-card" style="padding: 14px;"><span class="pill pill-zinc mb-2">Necesito de ustedes</span><p class="text-sm text-white/80 mt-2">Número de WhatsApp de la clínica + OK de Ricky al boceto de etapas.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="wf-card">
+        <summary>
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="pill pill-violet">F3</span>
+            <h3 class="display text-base md:text-lg font-semibold">Bot de la clínica — responde y agenda 24/7</h3>
+            <span class="pill pill-zinc">Semana 2</span>
+            <span class="pill pill-emerald">Deliverable estrella</span>
+          </div>
+        </summary>
+        <div class="wf-body">
+          <p class="text-sm text-white/75 mb-4 serif-italic">El mismo motor que ya está andando en otra clínica dental que entregué la semana pasada — adaptado a los tratamientos y horarios de ustedes.</p>
+          <table class="step-table">
+            <thead><tr><th>Bloque</th><th>Qué se arma</th><th>Detalle</th></tr></thead>
+            <tbody>
+              <tr><td>Brief del negocio</td><td><span class="pill pill-amber">Input</span></td><td>Formulario corto: qué puede decir el bot — precios, ubicación, tratamientos, preguntas frecuentes.</td></tr>
+              <tr><td>Bot cargado</td><td><span class="pill pill-violet">Conversation AI</span></td><td>Responde dudas y propone horarios según el día de cada especialista (general lunes y miércoles, etc.).</td></tr>
+              <tr><td>Agenda de doctores</td><td><span class="pill pill-violet">Calendarios</span></td><td>Mapeo del calendario semanal por especialidad para que el bot ofrezca horarios reales.</td></tr>
+              <tr><td>Entrenamiento simple</td><td><span class="pill pill-cyan">Iteración</span></td><td>Pulgar arriba/abajo en cada respuesta: el bot se corrige una vez y no se vuelve a equivocar. Ricky o tu mamá pueden ajustarlo.</td></tr>
+              <tr><td>Test en sandbox</td><td><span class="pill pill-emerald">QA</span></td><td>Probamos con casos reales antes de que hable con un solo paciente.</td></tr>
+            </tbody>
+          </table>
+          <div class="grid md:grid-cols-2 gap-3 mt-4">
+            <div class="diagram-card" style="padding: 14px; border-color: rgba(6, 182, 212, 0.3);"><span class="pill pill-cyan mb-2">Deliverable</span><p class="text-sm text-white/90 mt-2">Bot operativo en sandbox respondiendo WhatsApp, Instagram y Facebook.</p></div>
+            <div class="diagram-card" style="padding: 14px;"><span class="pill pill-zinc mb-2">Necesito de ustedes</span><p class="text-sm text-white/80 mt-2">Brief completado (con tu mamá o tu papá) + horarios reales de cada doctor.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="wf-card">
+        <summary>
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="pill pill-violet">F4</span>
+            <h3 class="display text-base md:text-lg font-semibold">Automatizaciones — recordatorios y avisos</h3>
+            <span class="pill pill-zinc">Semana 2-3</span>
+            <span class="pill pill-cyan">Automatización</span>
+          </div>
+        </summary>
+        <div class="wf-body">
+          <p class="text-sm text-white/75 mb-4 serif-italic">Lo que hoy depende de la memoria de tu mamá pasa a correr solo, por WhatsApp y correo.</p>
+          <table class="step-table">
+            <thead><tr><th>Bloque</th><th>Qué se arma</th><th>Detalle</th></tr></thead>
+            <tbody>
+              <tr><td>WF 1: Aviso de cita nueva</td><td><span class="pill pill-violet">Workflow</span></td><td>Agendó alguien → WhatsApp a tu mamá con nombre, tratamiento y número — un clic y llama para confirmar.</td></tr>
+              <tr><td>WF 2: Recordatorio al paciente</td><td><span class="pill pill-violet">Workflow</span></td><td>Un día antes y horas antes de la cita, por WhatsApp y correo — menos ausencias.</td></tr>
+              <tr><td>WF 3: Lead calificado sin agendar</td><td><span class="pill pill-violet">Workflow</span></td><td>Seguimiento automático a quien preguntó y no cerró horario.</td></tr>
+              <tr><td>WF 4: No calificados</td><td><span class="pill pill-violet">Workflow</span></td><td>Etapa aparte con mensaje según lo que definamos — limpieza, promo u otra cosa.</td></tr>
+            </tbody>
+          </table>
+          <div class="grid md:grid-cols-2 gap-3 mt-4">
+            <div class="diagram-card" style="padding: 14px; border-color: rgba(6, 182, 212, 0.3);"><span class="pill pill-cyan mb-2">Deliverable</span><p class="text-sm text-white/90 mt-2">Nadie tiene que acordarse de nada: el sistema avisa, recuerda y sigue.</p></div>
+            <div class="diagram-card" style="padding: 14px;"><span class="pill pill-zinc mb-2">Necesito de ustedes</span><p class="text-sm text-white/80 mt-2">El número de tu mamá + cuándo prefiere el recordatorio (día antes / mismo día).</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="wf-card">
+        <summary>
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="pill pill-emerald">F5</span>
+            <h3 class="display text-base md:text-lg font-semibold">Go live + reporte para Ricardo</h3>
+            <span class="pill pill-zinc">Semana 3</span>
+            <span class="pill pill-emerald">Cierre</span>
+          </div>
+        </summary>
+        <div class="wf-body">
+          <p class="text-sm text-white/75 mb-4 serif-italic">El sistema queda andando antes de que Ricky prenda el contenido de septiembre.</p>
+          <table class="step-table">
+            <thead><tr><th>Bloque</th><th>Qué se arma</th><th>Detalle</th></tr></thead>
+            <tbody>
+              <tr><td>Bot a producción</td><td><span class="pill pill-emerald">Go live</span></td><td>Sale de sandbox y empieza a atender leads reales de las campañas.</td></tr>
+              <tr><td>Reporte para Ricardo</td><td><span class="pill pill-cyan">Visibilidad</span></td><td>Resumen simple de leads, citas y resultados — le llega sin entrar a ningún sistema.</td></tr>
+              <tr><td>Grupo de soporte</td><td><span class="pill pill-emerald">Soporte</span></td><td>Grupo de WhatsApp con Ricky (y Javi si quiere): pantallazo, "Andy falló esto", y se arregla.</td></tr>
+              <tr><td>Handoff a Ricky</td><td><span class="pill pill-zinc">Cierre</span></td><td>Recorrida por el CRM para que Ricky sepa ver y ajustar lo básico.</td></tr>
+            </tbody>
+          </table>
+          <div class="grid md:grid-cols-2 gap-3 mt-4">
+            <div class="diagram-card glow-emerald" style="padding: 14px; border-color: rgba(16, 185, 129, 0.4);"><span class="pill pill-emerald mb-2">Deliverable final</span><p class="text-sm text-white/90 mt-2">Clínica atendiendo y agendando en automático · Ricardo viendo resultados.</p></div>
+            <div class="diagram-card" style="padding: 14px;"><span class="pill pill-zinc mb-2">Después del go live</span><p class="text-sm text-white/80 mt-2">Soporte continuo · clases de los jueves abiertas para Ricky y su equipo · mejoras incluidas en la mensualidad.</p></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 06 · DELIVERABLES -->
+    <section id="deliverables" class="mb-20 md:mb-24 scroll-mt-12">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-300 mb-3">06 · Deliverables</p>
+      <h2 class="display text-2xl md:text-4xl font-bold tracking-tight mb-3">Lo que sale de cada fase</h2>
+      <p class="serif-italic text-white/85 mb-8 max-w-3xl">Cada fase deja algo concreto andando. Sin fases que terminan en "lo seguimos la próxima".</p>
+
+      <div class="diagram-card">
+        <div class="overflow-x-auto pb-3 -mx-6 px-6 md:-mx-8 md:px-8">
+          <div class="flex gap-3 items-stretch min-w-max">
+
+            <div class="stage-card">
+              <div class="accent" style="background: linear-gradient(90deg, #7c3aed, #a78bfa);"></div>
+              <div class="body">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-white/60">F1</span>
+                <h3 class="display text-base font-semibold leading-snug">Leads al CRM</h3>
+                <span class="self-start pill pill-violet">Sync Meta</span>
+                <span class="self-start pill pill-cyan">Calificado / no calificado</span>
+                <p class="desc">Cada formulario entra clasificado al CRM. Se acabó el archivo que nadie mira.</p>
+              </div>
+            </div>
+            <div class="flex items-center text-white/30 px-1">▸</div>
+
+            <div class="stage-card">
+              <div class="accent" style="background: linear-gradient(90deg, #7c3aed, #a78bfa);"></div>
+              <div class="body">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-white/60">F2</span>
+                <h3 class="display text-base font-semibold leading-snug">Pipeline + WhatsApp</h3>
+                <span class="self-start pill pill-violet">Etapas claras</span>
+                <span class="self-start pill pill-cyan">WhatsApp conectado</span>
+                <p class="desc">De lead nuevo a cita confirmada, cada paciente visible en su etapa.</p>
+              </div>
+            </div>
+            <div class="flex items-center text-white/30 px-1">▸</div>
+
+            <div class="stage-card">
+              <div class="accent" style="background: linear-gradient(90deg, #06b6d4, #22d3ee);"></div>
+              <div class="body">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-white/60">F3</span>
+                <h3 class="display text-base font-semibold leading-snug">Bot 24/7</h3>
+                <span class="self-start pill pill-cyan">WhatsApp · IG · FB</span>
+                <span class="self-start pill pill-cyan">Propone horarios reales</span>
+                <p class="desc">Responde precios, dudas y agenda según el día de cada especialista. Entrenable con un pulgar.</p>
+              </div>
+            </div>
+            <div class="flex items-center text-white/30 px-1">▸</div>
+
+            <div class="stage-card">
+              <div class="accent" style="background: linear-gradient(90deg, #06b6d4, #22d3ee);"></div>
+              <div class="body">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-white/60">F4</span>
+                <h3 class="display text-base font-semibold leading-snug">4 automatizaciones</h3>
+                <span class="self-start pill pill-cyan">Recordatorios de cita</span>
+                <span class="self-start pill pill-cyan">Aviso click-to-call</span>
+                <p class="desc">Tu mamá recibe el WhatsApp con nombre y número: un clic y confirma. El paciente recibe su recordatorio solo.</p>
+              </div>
+            </div>
+            <div class="flex items-center text-white/30 px-1">▸</div>
+
+            <div class="stage-card glow-emerald">
+              <div class="accent" style="background: linear-gradient(90deg, #10b981, #34d399);"></div>
+              <div class="body">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-white/60">F5</span>
+                <h3 class="display text-base font-semibold leading-snug">Go live + reporte</h3>
+                <span class="self-start pill pill-emerald">Sistema en producción</span>
+                <span class="self-start pill pill-emerald">Reporte a Ricardo</span>
+                <p class="desc">Todo andando antes de septiembre. Ricardo ve resultados sin entrar a ningún sistema.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · HORAS AHORRADAS -->
+    <section id="horas" class="mb-20 md:mb-24 scroll-mt-12">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-300 mb-3">07 · Impacto medible</p>
+      <h2 class="display text-2xl md:text-4xl font-bold tracking-tight mb-3">Horas/semana ahorradas</h2>
+      <p class="serif-italic text-white/85 mb-8 max-w-3xl">Estimaciones conservadoras. El objetivo no es sumar herramientas: es que nadie de la familia tenga que perseguir leads.</p>
+
+      <div class="diagram-card">
+        <table class="step-table">
+          <thead><tr><th>Deliverable</th><th>Hs/semana ahorradas</th><th>Quién recupera el tiempo</th></tr></thead>
+          <tbody>
+            <tr><td>Bot respondiendo dudas y agendando 24/7</td><td><span class="pill pill-emerald">~6-10 hs</span></td><td>Tu mamá · deja de contestar lo mismo y de llamar lead por lead</td></tr>
+            <tr><td>Leads clasificados en automático</td><td><span class="pill pill-emerald">~3-4 hs</span></td><td>Ricky · sin revisar el archivo ni derivar a mano</td></tr>
+            <tr><td>Recordatorios automáticos de cita</td><td><span class="pill pill-emerald">~2-4 hs</span></td><td>Tu mamá · solo confirma con un clic, además caen menos ausencias</td></tr>
+            <tr><td>Reporte automático a Ricardo</td><td><span class="pill pill-emerald">~1-2 hs</span></td><td>Ricky · no arma resúmenes ni responde "¿cómo viene esto?"</td></tr>
+            <tr style="background: rgba(16, 185, 129, 0.06);"><td style="color: #fff; font-weight: 600;">Total estimado</td><td><span class="pill pill-emerald" style="font-weight:600;">~12-20 hs/sem</span></td><td>Distribuido entre tu mamá y Ricky</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 08 · INVERSIÓN -->
+    <section id="pricing" class="mb-20 md:mb-24 scroll-mt-12">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-300 mb-3">08 · Inversión</p>
+      <h2 class="display text-2xl md:text-4xl font-bold tracking-tight mb-3">Pricing transparente</h2>
+      <p class="serif-italic text-white/85 mb-8 max-w-3xl">Sin setup gigante por adelantado: tres cuotas iniciales que cubren todo el armado, y después una mensualidad simple que incluye soporte y mejoras. El software (Sharp + WhatsApp) lo paga la clínica directo, sin margen escondido.</p>
+
+      <!-- Recurrente -->
+      <div class="diagram-card mb-5">
+        <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-white/60">Recurrente</span>
+            <h3 class="display text-xl font-semibold mt-1">Mensual</h3>
+          </div>
+          <span class="pill pill-cyan">Software aparte, sin margen escondido</span>
+        </div>
+        <div>
+          <div class="pricing-row">
+            <div>
+              <p class="font-medium">Servicio + soporte · meses 1 a 3</p>
+              <p class="text-xs text-white/55 mt-0.5">Cuota de armado: todo el setup de las 5 fases + soporte incluido</p>
+            </div>
+            <p class="font-mono text-lg font-semibold">EUR 175<span class="text-xs text-white/55 font-normal">/mes</span></p>
+          </div>
+          <div class="pricing-row">
+            <div>
+              <p class="font-medium">Servicio + soporte · desde mes 4</p>
+              <p class="text-xs text-white/55 mt-0.5">Mensualidad simple: soporte, ajustes del bot, automatizaciones nuevas incluidas, clases jueves</p>
+            </div>
+            <p class="font-mono text-lg font-semibold">EUR 90<span class="text-xs text-white/55 font-normal">/mes</span></p>
+          </div>
+          <div class="pricing-row">
+            <div>
+              <p class="font-medium">CRM Sharp <span class="text-xs text-white/55">(lo paga la clínica)</span></p>
+              <p class="text-xs text-white/55 mt-0.5">Cuenta de la clínica: pipeline, bot, workflows, conversaciones unificadas</p>
+            </div>
+            <p class="font-mono text-lg font-semibold">EUR 26<span class="text-xs text-white/55 font-normal">/mes</span></p>
+          </div>
+          <div class="pricing-row">
+            <div>
+              <p class="font-medium">WhatsApp no oficial <span class="text-xs text-white/55">(lo paga la clínica)</span></p>
+              <p class="text-xs text-white/55 mt-0.5">Tarifa flat, sin costo por mensaje · mismo número de la clínica</p>
+            </div>
+            <p class="font-mono text-lg font-semibold">EUR 34<span class="text-xs text-white/55 font-normal">/mes</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- One-time / paquete -->
+      <div class="diagram-card relative overflow-hidden glow-violet" style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(34, 211, 238, 0.06)); border-color: rgba(139, 92, 246, 0.4);">
+        <div class="absolute top-0 right-0 px-3 py-1 text-[10px] font-mono uppercase tracking-wider bg-violet-600 text-white rounded-bl-xl">Todo incluido</div>
+        <span class="font-mono text-[10px] uppercase tracking-wider text-violet-300">Sin costos ocultos</span>
+        <h3 class="display text-2xl md:text-3xl font-bold mt-1 mb-1">Qué cubre la mensualidad</h3>
+        <p class="display text-5xl md:text-6xl font-bold tracking-tight mb-5"><span class="text-violet-200/80">EUR</span> <span class="gradient-text">175</span><span class="display text-2xl text-white/60"> ×3 · luego </span><span class="gradient-text">90</span><span class="display text-2xl text-white/60">/mes</span></p>
+        <p class="text-sm text-white/80 mb-4 font-medium">Lo que está incluido:</p>
+        <div class="grid md:grid-cols-2 gap-2.5 text-sm">
+          <div class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">✓</span><span>Setup completo de las 5 fases (formularios, pipeline, bot, automatizaciones)</span></div>
+          <div class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">✓</span><span>Carga inicial del bot: precios, tratamientos, preguntas frecuentes</span></div>
+          <div class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">✓</span><span>Bot en WhatsApp, Instagram y Facebook</span></div>
+          <div class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">✓</span><span>Soporte directo por grupo de WhatsApp</span></div>
+          <div class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">✓</span><span>Ajustes y automatizaciones nuevas sin costo extra</span></div>
+          <div class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">✓</span><span>Reporte periódico para Ricardo</span></div>
+          <div class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">✓</span><span>Clases de los jueves + cursos para Ricky y su equipo</span></div>
+          <div class="flex gap-2"><span class="text-emerald-400 shrink-0 mt-0.5">✓</span><span>Reunión mensual de seguimiento</span></div>
+        </div>
+      </div>
+
+      <!-- Total visible -->
+      <div class="diagram-card mt-5 glow-emerald" style="border-color: rgba(16, 185, 129, 0.35);">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+          <p class="font-mono text-[10px] uppercase tracking-wider text-white/60">Total meses 1 a 3</p>
+          <p class="display text-2xl md:text-3xl font-bold text-emerald-300">EUR 235<span class="text-base text-white/60">/mes</span></p>
+        </div>
+        <p class="text-xs text-white/55">EUR 175 servicio + EUR 26 Sharp + EUR 34 WhatsApp · Desde el mes 4 queda en EUR 150/mes (90 + 26 + 34). Sharp y WhatsApp se facturan en USD (30 + 39); importes en EUR aproximados al cambio del día. Cuenta Ricky Coach pausada a EUR 1/mes hasta que la quieras reactivar.</p>
+      </div>
+    </section>
+
+    <!-- 09 · RIESGOS -->
+    <section id="riesgos" class="mb-20 md:mb-24 scroll-mt-12">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-300 mb-3">09 · Transparencia</p>
+      <h2 class="display text-2xl md:text-4xl font-bold tracking-tight mb-3">Qué puede salir mal — y qué hacemos</h2>
+      <p class="serif-italic text-white/85 mb-8 max-w-3xl">Identificados antes de empezar. Cada uno con plan de mitigación.</p>
+
+      <div class="risk-card">
+        <div class="flex items-start gap-3">
+          <span class="font-mono text-xs text-amber-300 font-semibold mt-0.5">R1</span>
+          <div>
+            <p class="font-medium mb-1">La agenda de la clínica es más compleja de lo que el bot puede cerrar solo</p>
+            <p class="text-sm text-white/75"><span class="text-amber-300 font-semibold">Mitigación:</span> si un tratamiento requiere coordinación interna (operaciones largas, casos especiales), el bot no agenda: junta los datos y avisa a tu mamá para que confirme ella. Lo definimos tratamiento por tratamiento en el brief.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="risk-card">
+        <div class="flex items-start gap-3">
+          <span class="font-mono text-xs text-amber-300 font-semibold mt-0.5">R2</span>
+          <div>
+            <p class="font-medium mb-1">El brief tarda y se corre el go live</p>
+            <p class="text-sm text-white/75"><span class="text-amber-300 font-semibold">Mitigación:</span> el brief son preguntas cerradas que Ricky completa con su mamá en una sentada (~45 min). Sin brief completo no arranca F3 — lo pactamos en la videollamada.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="risk-card">
+        <div class="flex items-start gap-3">
+          <span class="font-mono text-xs text-amber-300 font-semibold mt-0.5">R3</span>
+          <div>
+            <p class="font-medium mb-1">El bot responde algo que no corresponde</p>
+            <p class="text-sm text-white/75"><span class="text-amber-300 font-semibold">Mitigación:</span> sale primero en sandbox con casos de prueba reales. Ya en producción, cada respuesta se corrige con pulgar arriba/abajo — se equivoca una vez y no se vuelve a equivocar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="risk-card">
+        <div class="flex items-start gap-3">
+          <span class="font-mono text-xs text-amber-300 font-semibold mt-0.5">R4</span>
+          <div>
+            <p class="font-medium mb-1">Tu mamá no adopta el sistema</p>
+            <p class="text-sm text-white/75"><span class="text-amber-300 font-semibold">Mitigación:</span> ella no tiene que entrar a ningún CRM. Todo le llega por WhatsApp: nombre, tratamiento y número con un clic para llamar. Ya lo trabajamos así con equipos de gente grande en otras clínicas e inmobiliarias.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="risk-card">
+        <div class="flex items-start gap-3">
+          <span class="font-mono text-xs text-amber-300 font-semibold mt-0.5">R5</span>
+          <div>
+            <p class="font-medium mb-1">Falla técnica de canal (WhatsApp/Instagram se caen)</p>
+            <p class="text-sm text-white/75"><span class="text-amber-300 font-semibold">Mitigación:</span> es tecnología, pasa. Para eso está la mensualidad: pantallazo al grupo, lo levanto yo. No dependen de un soporte genérico.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · PRÓXIMOS PASOS -->
+    <section id="next" class="mb-20 md:mb-24 scroll-mt-12">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-300 mb-3">10 · Próximos pasos</p>
+      <h2 class="display text-2xl md:text-4xl font-bold tracking-tight mb-3">Cómo empezamos</h2>
+      <p class="serif-italic text-white/85 mb-8 max-w-3xl">Pasos claros para llegar con todo andando antes del contenido de septiembre.</p>
+
+      <div class="space-y-3">
+        <div class="diagram-card flex items-start gap-4" style="padding: 18px;">
+          <span class="step-num">1</span>
+          <div class="flex-1 pt-1"><p class="text-sm">Videollamada esta semana: Ricardo + Ricky + Javi + Andrés. Repasamos esta propuesta y la mamá cuenta el proceso interno de la clínica.</p></div>
+        </div>
+        <div class="diagram-card flex items-start gap-4" style="padding: 18px;">
+          <span class="step-num">2</span>
+          <div class="flex-1 pt-1"><p class="text-sm">Ricardo confirma. Armamos el grupo de WhatsApp de trabajo.</p></div>
+        </div>
+        <div class="diagram-card flex items-start gap-4" style="padding: 18px;">
+          <span class="step-num">3</span>
+          <div class="flex-1 pt-1"><p class="text-sm">Ricky completa el brief con su mamá: tratamientos, precios, horarios de doctores, preguntas frecuentes (~45 min).</p></div>
+        </div>
+        <div class="diagram-card flex items-start gap-4" style="padding: 18px;">
+          <span class="step-num">4</span>
+          <div class="flex-1 pt-1"><p class="text-sm">Andrés arma F1 a F4 · validaciones cortas por el grupo, sin reuniones extra.</p></div>
+        </div>
+        <div class="diagram-card flex items-start gap-4 glow-emerald" style="padding: 18px; border-color: rgba(16, 185, 129, 0.35);">
+          <span class="step-num" style="background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.4); color: rgb(167,243,208);">5</span>
+          <div class="flex-1 pt-1"><p class="text-sm font-medium">Go live semana 3 — la clínica agenda sola antes de que arranque el contenido de septiembre.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-20 pt-10 border-t border-white/[0.06]">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <p class="display font-bold text-base">Andrés Linares</p>
+          <p class="text-sm text-white/65">ALCONSULTING · Implementación GHL/SHARP + IA</p>
+        </div>
+        <p class="font-mono text-[10px] uppercase tracking-wider text-white/40">Propuesta v2.0 · Clínica Dental Licea · Agosto 2026</p>
+      </div>
+    </footer>
+
+  </main>
+
+</div>
+
+<!-- STICKY CTA MOBILE -->
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-bg/95 backdrop-blur-md border-t border-white/[0.06] p-3" style="background: rgba(10, 10, 15, 0.95);">
+  <a href="#pricing" class="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-medium transition glow-violet">
+    Ver inversión
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+  </a>
+</div>
+
+</body>
+</html>
