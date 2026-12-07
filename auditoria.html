@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrilet — dónde se pierde la inversión</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+<style>body{background:#0b0f17;color:#dbe2ee;font-family:Inter,system-ui,sans-serif}.card{background:#121826;border:1px solid #1f2a40;border-radius:16px}.k{font-family:'Space Grotesk',Inter,sans-serif}small.s{color:#8a97b0}.red{color:#ff6b6b}.grn{color:#4ade80}.amb{color:#fbbf24}.bar{height:34px;border-radius:8px;display:flex;align-items:center;padding:0 12px;font-weight:600;color:#06101f}</style></head>
+<body class="p-4 md:p-10 max-w-5xl mx-auto">
+
+<header class="mb-8">
+ <p class="text-sm text-slate-400">Clínica Dental Carrilet 100 · Auditoría al 7-dic-2026 · Datos: API de GHL (solo lectura)</p>
+ <h1 class="k text-3xl md:text-4xl font-bold mt-1">¿Dónde se está yendo la inversión?</h1>
+ <p class="mt-3 text-slate-300">Desde el arranque (WF1 publicado el 16-oct, primera oportunidad el 19-oct) entraron <b>229 leads nuevos</b>. Se excluyen los 1.075 pacientes de la base antigua.</p>
+</header>
+
+<section class="grid md:grid-cols-4 gap-3 mb-8">
+ <div class="card p-4"><div class="k text-3xl font-bold">121</div><small class="s">leads orgánicos reales (26-oct → hoy)</small></div>
+ <div class="card p-4"><div class="k text-3xl font-bold amb">39%</div><small class="s">responde algo (47 de 121)</small></div>
+ <div class="card p-4"><div class="k text-3xl font-bold">20</div><small class="s">pide o acepta llamada (17%)</small></div>
+ <div class="card p-4"><div class="k text-3xl font-bold red">0</div><small class="s">citas marcadas en GHL (8 confirmadas en el chat de Bea)</small></div>
+</section>
+
+<section class="card p-6 mb-8">
+ <h2 class="k text-xl font-bold mb-1">Embudo real (leads orgánicos, sin los 108 reactivados)</h2>
+ <small class="s">Cita = chat donde Bea y el lead acuerdan día y hora, contada una por una. Además hay 3-4 propuestas de hora sin confirmación visible. Nadie las etiqueta en el CRM.</small>
+ <div class="mt-5 space-y-3">
+  <div class="grid grid-cols-12 items-center gap-3">
+   <div class="col-span-12 md:col-span-4 text-sm text-slate-300">Leads que entran</div>
+   <div class="col-span-12 md:col-span-8 flex items-center gap-3"><div style="width:100.0%;background:#60a5fa;height:30px;border-radius:8px"></div><b class="k text-lg">121</b><small class="s"></small></div>
+  </div>
+  <div class="grid grid-cols-12 items-center gap-3">
+   <div class="col-span-12 md:col-span-4 text-sm text-slate-300">Reciben nuestro 1er mensaje</div>
+   <div class="col-span-12 md:col-span-8 flex items-center gap-3"><div style="width:91.73553719008265%;background:#38bdf8;height:30px;border-radius:8px"></div><b class="k text-lg">111</b><small class="s">17 sufrieron el WhatsApp caído</small></div>
+  </div>
+  <div class="grid grid-cols-12 items-center gap-3">
+   <div class="col-span-12 md:col-span-4 text-sm text-slate-300">Responden algo</div>
+   <div class="col-span-12 md:col-span-8 flex items-center gap-3"><div style="width:38.84297520661157%;background:#fbbf24;height:30px;border-radius:8px"></div><b class="k text-lg">47</b><small class="s">−58% · aquí se pierde la mayoría</small></div>
+  </div>
+  <div class="grid grid-cols-12 items-center gap-3">
+   <div class="col-span-12 md:col-span-4 text-sm text-slate-300">Conversan 2+ mensajes</div>
+   <div class="col-span-12 md:col-span-8 flex items-center gap-3"><div style="width:33.057851239669425%;background:#fb923c;height:30px;border-radius:8px"></div><b class="k text-lg">40</b><small class="s"></small></div>
+  </div>
+  <div class="grid grid-cols-12 items-center gap-3">
+   <div class="col-span-12 md:col-span-4 text-sm text-slate-300">Piden / aceptan llamada</div>
+   <div class="col-span-12 md:col-span-8 flex items-center gap-3"><div style="width:16.528925619834713%;background:#f472b6;height:30px;border-radius:8px"></div><b class="k text-lg">20</b><small class="s">−50%</small></div>
+  </div>
+  <div class="grid grid-cols-12 items-center gap-3">
+   <div class="col-span-12 md:col-span-4 text-sm text-slate-300">Cita cerrada por Bea (est.)</div>
+   <div class="col-span-12 md:col-span-8 flex items-center gap-3"><div style="width:5.785123966942149%;background:#4ade80;height:30px;border-radius:8px"></div><b class="k text-lg">7</b><small class="s">−65% · y 0 quedaron marcadas en el CRM</small></div>
+  </div>
+ </div>
+ <div class="mt-4 p-3 rounded-lg text-sm" style="background:#2a1620;border:1px solid #5b2230">⚠️ De 121 leads, <b>74 (61%) nunca contestan</b> y solo <b>7 (6%)</b> terminan en cita confirmada. Asistencia a la clínica: sin dato.</div>
+</section>
+
+<section class="grid gap-4 mb-8">
+ <div class="card p-6"><h2 class="k text-lg font-bold mb-2">Leads, respuestas y citas por semana</h2><div style="height:300px"><canvas id="wk"></canvas></div><small class="s">Orgánicos. Ritmo actual ≈12-22 leads por semana y 1-3 citas; el objetivo es 6-7 citas nuevas por semana. La semana 50 está incompleta.</small></div>
+ <div class="card p-6"><h2 class="k text-lg font-bold mb-2">Calidad según el tipo de anuncio</h2><div style="height:300px"><canvas id="ch"></canvas></div><small class="s">"SARRO" = anuncio que abre WhatsApp con el texto ya escrito. "Formulario" = lead form de Meta.</small></div>
+</section>
+
+<section class="card p-6 mb-8">
+ <h2 class="k text-xl font-bold mb-3">Lo que pasó con el WhatsApp caído (19-27 oct)</h2>
+ <ul class="space-y-2 text-slate-300">
+  <li>• <b>344 mensajes fallidos</b> y <b>125 contactos</b> con «Error 101: No connected instances».</li>
+  <li>• 108 leads quedaron sin atender; al recontactarlos respondieron <b>8 (7%)</b>. Hasta el 28-oct: 133 leads y 15 respuestas (la reunión hablaba de 13; cuadra).</li>
+  <li>• Desde la semana 45 el error desapareció. Existe ya la alerta de aviso automático cuando WhatsApp se desconecta (8-nov). <span class="grn">Infra de mensajería: resuelta.</span></li>
+ </ul>
+</section>
+
+<section class="grid md:grid-cols-2 gap-4 mb-8">
+ <div class="card p-6">
+  <h2 class="k text-lg font-bold mb-3">👩 Agenda y llamadas (Bea) <span class="text-xs amb ml-2">MAYOR OPORTUNIDAD DE MEJORA</span></h2>
+  <div class="grid grid-cols-2 gap-3 mb-4"><div class="p-3 rounded-lg" style="background:#2a1620"><div class="k text-2xl font-bold red">7,4 h</div><small class="s">mediana hasta tocar a quien pide llamada</small></div><div class="p-3 rounded-lg" style="background:#2a1620"><div class="k text-2xl font-bold red">17 / 47</div><small class="s">respondieron y todavía no tuvieron contacto de la agenda</small></div></div>
+  <ul class="space-y-2 text-slate-300 text-sm">
+   <li>• El 25% más lento tarda más de 47 h. Solo <b>6 de 16</b> pedidos de llamada se atendieron en menos de 30 min.</li>
+   <li>• Bea gestiona las citas desde su móvil, por chat (8 confirmadas hasta hoy). Eso no queda registrado en el CRM, y 224 de 246 oportunidades no tienen responsable asignado.</li>
+   <li>• Resultado: el CRM muestra 0 citas aunque sí las hubo.</li>
+  </ul>
+ </div>
+ <div class="card p-6">
+  <h2 class="k text-lg font-bold mb-3">🤖 Bot <span class="text-xs grn ml-2">PROBLEMA MENOR</span></h2>
+  <div class="grid grid-cols-2 gap-3 mb-4"><div class="p-3 rounded-lg" style="background:#10261a"><div class="k text-2xl font-bold grn">91%</div><small class="s">contestados en menos de 5 min</small></div><div class="p-3 rounded-lg" style="background:#2a2410"><div class="k text-2xl font-bold amb">2</div><small class="s">roces bot-Bea después de la 1ª semana (el apagado funciona; 2 roces aislados después de la 1ª semana)</small></div></div>
+  <ul class="space-y-2 text-slate-300 text-sm">
+   <li class="grn">✔ No da precios, filtra fuera de zona, respeta horarios de llamada, deriva bien a humano.</li>
+   <li>• El cruce entre bot y agenda se corrigió en la primera semana; después solo se ven 2 casos aislados (7-nov y 7-dic).</li>
+   <li>• Respuesta genérica «Hemos recibido tu mensaje…» (8 veces) y saludo de bienvenida duplicado.</li>
+   <li>• No entiende audios (≥2 casos vistos); promete llamadas a horas fijas que dependen de la agenda y a veces sigue con seguimientos aunque ya hay cita.</li>
+   <li>• Pacientes antiguos entran como leads (cambio de cita, control de higiene).</li>
+   
+  </ul>
+ </div>
+</section>
+
+<section class="card p-6 mb-8">
+ <h2 class="k text-xl font-bold mb-3">Anuncios (lo que se puede ver desde GHL)</h2>
+ <ul class="space-y-2 text-slate-300">
+  <li>• <b>SARRO</b>: 49 leads (40%), solo 12 responden (24%) y 1 cita. Gente que pregunta por una limpieza o el precio.</li>
+  <li>• <b>Formulario</b>: 35 leads (29%), 25 responden (71%), 4 citas. Mejor calidad, pero <b>8 de 35 (23%)</b> viven lejos (Madrid, Alicante, Murcia, Canarias, Tarragona, Blanes…). Se paga por gente que no puede venir.</li>
+  <li>• <b>Gasto y CPL: sin dato.</b> Ninguna cuenta publicitaria del conector META es de Carrilet; los anuncios están en la cuenta de Javier. Hay que pedirle gasto por campaña, desde el 16-oct.</li>
+ </ul>
+</section>
+
+<section class="card p-6 mb-8" style="border-color:#fbbf24">
+ <h2 class="k text-2xl font-bold mb-3">☕ En simple</h2>
+ <div class="space-y-3 text-slate-200 leading-relaxed">
+  <p><b>El bot no es lo que falla.</b> Contesta rápido, no inventa precios y deriva bien. Lo que pasa es que el sistema entero es un balde con tres agujeros.</p>
+  <p><b>Agujero 1 — llegan pocos y muchos son flojos.</b> Estamos hablando de unos 15 leads por semana. Casi la mitad vienen del anuncio «SARRO», que es gente buscando una limpieza barata: 1 de cada 4 contesta y casi ninguno agenda. Y de los que sí vienen por formulario, casi uno de cada cuatro vive en otra punta de España. Ahí se va plata de Meta sin ninguna chance de convertir. Esto lo tiene que ver Javi: segmentar a un radio cercano de L'Hospitalet y pensar si el SARRO vale lo que cuesta.</p>
+  <p><b>Agujero 2 — la respuesta a quien levanta la mano.</b> Cuando un lead pide llamada, pasan de media más de 7 horas hasta el primer contacto, y a 1 de cada 3 de los que contestaron todavía no se les escribió. Es normal: se trabaja desde el móvil, sin alertas ni lista de pendientes dentro del CRM. Pero un lead de implantes que espera 7 horas puede irse con otra clínica.</p>
+  <p><b>Agujero 3 — nadie mide.</b> Se cierran unas 8 citas por WhatsApp y el CRM marca cero, así que el panel se ve vacío aunque <b>sí hay citas</b>. Tampoco sabemos cuántas personas vinieron. Sin ese dato no se puede calcular cuánto cuesta un paciente nuevo, que es lo que decide si la inversión es buena o mala.</p>
+  <p>El WhatsApp caído de octubre ya está resuelto. Duele, pero es historia: de ahí vino el mal arranque, no el rendimiento de hoy.</p>
+  <p><b>Nuestra lectura:</b> la inversión está mal <i>medida</i> y mal <i>apuntada</i>. Antes de gastar más hay que ajustar la geografía de los anuncios y que cada lead que pide llamada llegue a la agenda como una tarea con reloj.</p>
+ </div>
+</section>
+
+<section class="card p-6 mb-8">
+ <h2 class="k text-xl font-bold mb-3">Acciones, en orden</h2>
+ <ol class="space-y-3 text-slate-300 list-decimal ml-5">
+  <li><b>Medir citas:</b> workflow que mueva a «Agendó» cuando Bea escriba «Cita…» desde el móvil, o que Bea toque un solo botón. Registrar asistencia («vino a la clínica»).</li>
+  <li><b>Pedirle a Javi:</b> gasto y leads por campaña desde el 16-oct, y recorte geográfico (radio ~15-20 km). Comparar SARRO vs formulario por costo por cita, no por lead.</li>
+  <li><b>Reloj para la agenda:</b> alerta push cuando alguien pide llamada y lista diaria de «pidió llamada sin contactar» (hoy hay 17 casos para rescatar). Crear su usuario en GHL.</li>
+  <li><b>Arreglar el bot:</b> apagar con certeza cuando Bea escribe, eliminar la respuesta genérica y el saludo duplicado, atender audios, no prometer horas exactas de llamada, excluir pacientes antiguos.</li>
+  <li><b>Revisar juntos</b> en 4 semanas: citas reales, asistencias y costo por paciente nuevo.</li>
+ </ol>
+</section>
+
+<footer class="text-xs text-slate-500 mb-10">
+ <p><b>Limitaciones:</b> citas y «lejos» son estimaciones leídas en los chats; no se cruzó con el programa de agenda de la clínica (MN Program) ni con gasto de Meta. Los números descartan pacientes antiguos y 108 leads reactivados el 23-oct (de ese grupo salió 1 cita más, total 8). Todo es solo lectura: no se modificó nada en GHL.</p>
+</footer>
+
+<script>
+Chart.register(ChartDataLabels);Chart.defaults.color='#aab5cc';Chart.defaults.font.size=13;Chart.defaults.plugins.datalabels.color='#e8eefc';Chart.defaults.plugins.datalabels.anchor='end';Chart.defaults.plugins.datalabels.align='end';Chart.defaults.plugins.datalabels.font={weight:'bold'};Chart.defaults.plugins.datalabels.display=c=>c.dataset.data[c.dataIndex]>0;
+new Chart(document.getElementById('wk'),{type:'bar',data:{labels:['S43','S44','S45','S46','S47','S48','S49','S50 (parcial)'],datasets:[
+ {label:'Leads',data:[16,19,17,22,22,11,12,2],backgroundColor:'#60a5fa'},
+ {label:'Responden',data:[2,8,7,10,8,2,9,1],backgroundColor:'#fbbf24'},
+ {label:'Citas (est.)',data:[0,1,1,2,1,1,1,0],backgroundColor:'#4ade80'}]},options:{maintainAspectRatio:false,layout:{padding:{top:18}},plugins:{legend:{position:'bottom'}},scales:{y:{grid:{color:'#1f2a40'}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('ch'),{type:'bar',data:{labels:['SARRO (49)','Formulario (35)'],datasets:[
+ {label:'% responde',data:[24,71],backgroundColor:'#fbbf24'},
+ {label:'% lejos',data:[0,23],backgroundColor:'#ef4444'}]},options:{maintainAspectRatio:false,layout:{padding:{top:18}},scales:{y:{max:100,grid:{color:'#1f2a40'},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}},plugins:{legend:{position:'bottom'},datalabels:{formatter:v=>v+'%'}}}});
+</script>
+</body></html>
